@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#0a0a1e" />
+  <title>Space Invaders</title>
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <style>
+    :root {
+      --bg: #070914;
+      --panel: #101528;
+      --border: #2c4373;
+      --accent: #64c8ff;
+      --btn-blue: #234b8c;
+      --btn-blue-active: #3f78d6;
+      --btn-red: #9c2838;
+      --btn-red-active: #e04258;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: #ffffff;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      touch-action: none;
+    }
+
+    .app {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      height: 100dvh;
+      padding: env(safe-area-inset-top, 6px) 8px env(safe-area-inset-bottom, 10px);
+      gap: 8px;
+    }
+
+    .topbar {
+      width: 100%;
+      max-width: 800px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 4px 0;
+      font-size: 14px;
+      color: #9bb8e8;
+      flex-shrink: 0;
+    }
+
+    .topbar-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .mini-btn {
+      background: var(--panel);
+      color: #dbe9ff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mini-btn:active {
+      transform: scale(0.96);
+    }
+
+    .stage-wrap {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      max-width: 800px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: contain;
+      background: #0a0a14;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+      touch-action: none;
+    }
+
+    .controls {
+      width: 100%;
+      max-width: 800px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 4px;
+      flex-shrink: 0;
+      touch-action: none;
+    }
+
+    .move-group {
+      display: flex;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .ctrl-btn {
+      height: 68px;
+      border-radius: 14px;
+      border: 2px solid #8cb6ff;
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: none;
+      transition: background-color 0.06s, transform 0.06s;
+    }
+
+    .ctrl-move {
+      flex: 1;
+      max-width: 145px;
+      background: var(--btn-blue);
+    }
+
+    .ctrl-move.active {
+      background: var(--btn-blue-active);
+      transform: scale(0.97);
+    }
+
+    .ctrl-fire {
+      width: 145px;
+      background: var(--btn-red);
+      border-color: #ff9aa8;
+    }
+
+    .ctrl-fire.active {
+      background: var(--btn-red-active);
+      transform: scale(0.97);
+    }
+
+    @media (min-width: 900px) and (pointer: fine) {
+      .ctrl-btn {
+        height: 54px;
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <span id="best-label">BEST: 0</span>
+      <div class="topbar-actions">
+        <button id="mute-btn" class="mini-btn" type="button">SOUND: ON</button>
+      </div>
+    </div>
+
+    <div class="stage-wrap">
+      <canvas id="game-canvas" width="800" height="600"></canvas>
+    </div>
+
+    <div class="controls" aria-label="Touch Controls">
+      <div class="move-group">
+        <button id="btn-left" class="ctrl-btn ctrl-move" type="button" aria-label="Move Left">&#9664; LEFT</button>
+        <button id="btn-right" class="ctrl-btn ctrl-move" type="button" aria-label="Move Right">RIGHT &#9654;</button>
+      </div>
+      <button id="btn-fire" class="ctrl-btn ctrl-fire" type="button" aria-label="Fire">FIRE</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

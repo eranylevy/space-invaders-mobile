@@ -1,0 +1,8 @@
+{
+  "appId": "com.eran.spaceinvaders",
+  "appName": "Space Invaders",
+  "webDir": "web",
+  "android": {
+    "backgroundColor": "#04060f"
+  }
+}

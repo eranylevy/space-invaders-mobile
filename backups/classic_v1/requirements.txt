@@ -1,0 +1,2 @@
+# Pygbag provides pygame-ce automatically in the browser.
+# For local desktop execution, install: pip install pygame
